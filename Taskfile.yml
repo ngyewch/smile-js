@@ -24,6 +24,16 @@ tasks:
     cmds:
       - pnpm outdated
 
+  check:
+    desc: Check
+    deps: [ install ]
+    cmds:
+      - pnpm run check
+      #- cmd: pnpm run lint
+      #  ignore_error: true
+      - cmd: pnpm run knip
+        ignore_error: true
+
   test:
     desc: Test
     deps: [ install ]
