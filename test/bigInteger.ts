@@ -1,5 +1,4 @@
 import t, {Test} from 'tap';
-import {arrayEqual, throws} from './utils/assert.js';
 import {BigInteger} from '../src/bigInteger.js';
 
 t.test('should decode/encode BigInteger values', t => {
@@ -13,5 +12,5 @@ t.test('should decode/encode BigInteger values', t => {
 
 function doTest(t: Test, value: bigint, bytes: Uint8Array) {
     t.equal(BigInteger.decode(bytes), value);
-    arrayEqual(t, BigInteger.encode(value), bytes);
+    t.strictSame(BigInteger.encode(value), bytes);
 }

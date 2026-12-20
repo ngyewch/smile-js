@@ -1,7 +1,7 @@
 import t from 'tap';
 import {InputStream, eofError} from '../src/inputStream.js';
 import {SmileError} from '../src/error.js';
-import {arrayEqual, throws} from './utils/assert.js';
+import {throws} from './utils/assert.js';
 
 const data = [0x61, 0x62, 0x63];
 const dataView = new Uint8Array(data);
@@ -54,17 +54,17 @@ t.test('should be able to read an array of data', t => {
     const readData1 = istrm.readArray(2);
     t.notOk(istrm.isEof())
     t.equal(readData1.length, 2);
-    arrayEqual(t, readData1, new Uint8Array([0x61, 0x62]));
+    t.strictSame(readData1, new Uint8Array([0x61, 0x62]));
 
     const readData2 = istrm.readArray(10);
     t.ok(istrm.isEof())
     t.equal(readData2.length, 1);
-    arrayEqual(t, readData2, new Uint8Array([0x63]));
+    t.strictSame(readData2, new Uint8Array([0x63]));
 
     t.throws(() => istrm.readArray(10), eofError);
     t.ok(istrm.isEof())
 
-    arrayEqual(t, istrm.readArray(0), new Uint8Array([]));
+    t.strictSame(istrm.readArray(0), new Uint8Array([]));
 
     t.end();
 });

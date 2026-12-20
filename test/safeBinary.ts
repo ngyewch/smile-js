@@ -1,5 +1,5 @@
 import t from 'tap';
-import {arrayEqual, throws} from './utils/assert.js';
+import {throws} from './utils/assert.js';
 import {SafeBinary} from '../src/safeBinary.js';
 import {InputStream} from '../src/inputStream.js';
 import {OutputStream} from '../src/outputStream.js';
@@ -9,8 +9,8 @@ t.test('should decode/encode safe binary encoded bits', t => {
     {
         const decodedData = new Uint8Array([0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff]);
         const encodedData = new Uint8Array([0x00, 0x3f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x03]);
-        arrayEqual(t, SafeBinary.decode(encodedData), decodedData);
-        arrayEqual(t, SafeBinary.encode(decodedData), encodedData);
+        t.strictSame(SafeBinary.decode(encodedData), decodedData);
+        t.strictSame(SafeBinary.encode(decodedData), encodedData);
     }
 
     {
@@ -25,7 +25,7 @@ t.test('should decode/encode safe binary encoded bits', t => {
 
         const outputStream = new OutputStream();
         SafeBinary.writeBigInt(outputStream, value)
-        arrayEqual(t, outputStream.toUint8Array(), encodedData);
+        t.strictSame(outputStream.toUint8Array(), encodedData);
     }
 
     {
@@ -35,7 +35,7 @@ t.test('should decode/encode safe binary encoded bits', t => {
 
         const outputStream = new OutputStream();
         SafeBinary.writeBigInt(outputStream, value)
-        arrayEqual(t, outputStream.toUint8Array(), encodedData);
+        t.strictSame(outputStream.toUint8Array(), encodedData);
     }
 
     {

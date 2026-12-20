@@ -1,5 +1,4 @@
 import t from 'tap';
-import {arrayEqual} from './utils/assert.js';
 import {LongString} from '../src/longString.js';
 import {InputStream} from '../src/inputStream.js';
 import {OutputStream} from '../src/outputStream.js';
@@ -12,13 +11,13 @@ t.test('should decode/encode long string values', t => {
         streamData = streamData.concat(data);
         streamData.push(0xfc);
 
-        arrayEqual(t, LongString.read(new InputStream(new Uint8Array(streamData))), new Uint8Array(data));
+        t.strictSame(LongString.read(new InputStream(new Uint8Array(streamData))), new Uint8Array(data));
 
         t.equal(LongString.readASCII(new InputStream(new Uint8Array(streamData))), stringValue);
 
         const outputStream = new OutputStream();
         LongString.writeASCII(outputStream, stringValue);
-        arrayEqual(t, outputStream.toUint8Array(), new Uint8Array(streamData));
+        t.strictSame(outputStream.toUint8Array(), new Uint8Array(streamData));
     }
 
     {
@@ -28,13 +27,13 @@ t.test('should decode/encode long string values', t => {
         streamData = streamData.concat(data);
         streamData.push(0xfc);
 
-        arrayEqual(t, LongString.read(new InputStream(new Uint8Array(streamData))), new Uint8Array(data));
+        t.strictSame(LongString.read(new InputStream(new Uint8Array(streamData))), new Uint8Array(data));
 
         t.equal(LongString.readUTF8(new InputStream(new Uint8Array(streamData))), stringValue);
 
         const outputStream = new OutputStream();
         LongString.writeUTF8(outputStream, stringValue);
-        arrayEqual(t, outputStream.toUint8Array(), new Uint8Array(streamData));
+        t.strictSame(outputStream.toUint8Array(), new Uint8Array(streamData));
     }
 
     t.end();

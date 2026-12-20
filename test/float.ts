@@ -1,5 +1,5 @@
 import t from 'tap';
-import {approx, arrayEqual, throws} from './utils/assert.js';
+import {approx, throws} from './utils/assert.js';
 import {Float32, Float64} from '../src/float.js';
 import {SmileError} from '../src/error.js';
 
@@ -10,7 +10,7 @@ t.test('should decode/encode 32-bit float values', t => {
     approx(t, Float32.decode(encodedBytes), value, epsilon);
 
     const encodedBytes2 = Float32.encode(value);
-    arrayEqual(t, encodedBytes2, encodedBytes);
+    t.strictSame(encodedBytes2, encodedBytes);
 
     throws(t, () => {
         Float32.decode(new Uint8Array([0x00, 0x00]));
@@ -26,7 +26,7 @@ t.test('should decode/encode 64-bit float values', t => {
     approx(t, Float64.decode(encodedBytes), value, epsilon);
 
     const encodedBytes2 = Float64.encode(value);
-    arrayEqual(t, encodedBytes2, encodedBytes);
+    t.strictSame(encodedBytes2, encodedBytes);
 
     throws(t, () => {
         Float64.decode(new Uint8Array([0x00, 0x00, 0x00, 0x00, 0x00, 0x00]));

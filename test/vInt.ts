@@ -3,7 +3,7 @@ import {VInt} from '../src/vInt.js';
 import {SmileError} from '../src/error.js';
 import {InputStream} from '../src/inputStream.js';
 import {OutputStream} from '../src/outputStream.js';
-import {arrayEqual, throws} from './utils/assert.js';
+import {throws} from './utils/assert.js';
 
 t.test('should decode/encode VInt values', t => {
     doTest(t, [0x80], 0);
@@ -38,5 +38,5 @@ function doTest(t: Test, elements: number[], wanted: number | bigint): void {
 
     const outputStream = new OutputStream();
     VInt.write(outputStream, wanted);
-    arrayEqual(t, outputStream.toUint8Array(), encodedBytes);
+    t.strictSame(outputStream.toUint8Array(), encodedBytes);
 }
