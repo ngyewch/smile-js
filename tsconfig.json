@@ -9,6 +9,7 @@
     "strict": false,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
+    "rootDir": ".",
     "plugins": [
       {
         "name": "typescript-strict-plugin"

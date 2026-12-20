@@ -40,7 +40,7 @@ export class SafeBinary {
 
     public static encode(bytes: Uint8Array): Uint8Array {
         const encodedBytes: number[] = [];
-        const bitView = new BitView(bytes.buffer);
+        const bitView = new BitView(Buffer.from(bytes.buffer));
         bitView.bigEndian = true;
         let bitOffset = 0;
         let remainingBits = bytes.length * 8;
