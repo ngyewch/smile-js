@@ -106,25 +106,25 @@ class DecoderContext {
             case 2: { // Tiny ASCII (1 - 32 bytes == chars)
                 const encodedByteLen = tokenValue + 1;
                 const value = ASCII.read(this.inputStream, encodedByteLen);
-                this.sharedStringValues.addString(value);
+                this.sharedStringValues.addDecodedString(value);
                 return value;
             }
             case 3: { // Short ASCII (33 - 64 bytes == chars)
                 const encodedByteLen = tokenValue + 33;
                 const value = ASCII.read(this.inputStream, encodedByteLen);
-                this.sharedStringValues.addString(value);
+                this.sharedStringValues.addDecodedString(value);
                 return value;
             }
             case 4: { // Tiny Unicode (2 - 33 bytes; <= 33 characters)
                 const encodedByteLen = tokenValue + 2;
                 const value = UTF8.read(this.inputStream, encodedByteLen);
-                this.sharedStringValues.addString(value);
+                this.sharedStringValues.addDecodedString(value);
                 return value;
             }
             case 5: { // Short Unicode (34 - 64 bytes; <= 64 characters)
                 const encodedByteLen = tokenValue + 34;
                 const value = UTF8.read(this.inputStream, encodedByteLen);
-                this.sharedStringValues.addString(value);
+                this.sharedStringValues.addDecodedString(value);
                 return value;
             }
             case 6: { // Small integers (single byte)
@@ -217,12 +217,12 @@ class DecoderContext {
         } else if ((token >= 0x80) && (token <= 0xbf)) { // Short Ascii names
             const encodedByteLen = (token & 0x3f) + 1;
             const s = ASCII.read(this.inputStream, encodedByteLen);
-            this.sharedPropertyNames.addString(s);
+            this.sharedPropertyNames.addDecodedString(s);
             return s;
         } else if ((token >= 0xc0) && (token <= 0xf7)) { // Short Unicode names
             const encodedByteLen = (token & 0x3f) + 2;
             const s = UTF8.read(this.inputStream, encodedByteLen);
-            this.sharedPropertyNames.addString(s);
+            this.sharedPropertyNames.addDecodedString(s);
             return s;
         } else {
             throw new SmileError('invalid key token 0x' + token.toString(16));

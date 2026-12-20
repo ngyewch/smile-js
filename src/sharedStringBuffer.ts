@@ -39,6 +39,19 @@ export class SharedStringBuffer {
         return index;
     };
 
+    public addDecodedString(s: string): void {
+        if (!this.enabled) {
+            return;
+        }
+        if (new TextEncoder().encode(s).length > 64) {
+            return;
+        }
+        if (this.strings.length >= this.maxStrings) {
+            this.reset();
+        }
+        this.strings.push(s);
+    }
+
     public getReference(s: string): number {
         return ((this.enabled) && (s in this.stringMap)) ? this.stringMap[s] : -1;
     }
