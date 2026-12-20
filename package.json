@@ -38,25 +38,25 @@
     "knip": "knip"
   },
   "devDependencies": {
-    "@microsoft/api-extractor": "7.60.2",
-    "@tapjs/core": "4.6.1",
-    "@types/node": "24.19.4",
+    "@microsoft/api-extractor": "7.61.1",
+    "@tapjs/core": "4.6.2",
+    "@types/node": "26.6.12",
     "commander": "15.1.0",
     "dependency-cruiser": "18.9.1",
     "gh-pages": "6.3.0",
-    "glob": "15.0.3",
-    "js-base64": "3.9.8",
+    "glob": "15.0.8",
+    "js-base64": "3.9.10",
     "js-testdiff": "1.0.5",
-    "knip": "6.54.0",
+    "knip": "6.56.2",
     "lossless-json": "4.3.4",
     "npm-run-all2": "9.1.0",
-    "tap": "21.8.1",
+    "tap": "21.8.2",
     "typedoc": "0.28.20",
     "typescript": "5.6.3",
     "typescript-strict-plugin": "2.4.4",
     "unplugin-dts": "1.1.2",
-    "validate-package-exports": "1.7.1",
-    "vite": "8.4.2"
+    "validate-package-exports": "1.7.2",
+    "vite": "8.4.4"
   },
   "dependencies": {
     "bit-buffer": "0.3.0"
